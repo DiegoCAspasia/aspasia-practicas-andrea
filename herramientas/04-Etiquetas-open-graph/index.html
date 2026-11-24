@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Generador de etiquetas Open Graph para la correcta previsualización de contenido en redes sociales"
+    />
+    <meta name="author" content="Andrea Catalina Montoya Castaño" />
+    <!-- Enlace para los favicons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../../img/03-favicon-16x16.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../img/03-favicon-32x32.png"
+    />
+    <title>Etiquetas Open Graph</title>
+    <!-- CSS base compartido y CSS específico de la herramienta -->
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="./estilos.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Generador de etiquetas Open Graph</h1>
+        <p class="subtitle">
+          Prepara tus etiquetas <code>og:</code> y <code>twitter:</code> y revisa
+          cómo se verá tu enlace antes de publicarlo.
+        </p>
+      </header>
+
+      <section aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Configuración de metadatos</h2>
+
+        <form id="og-form" novalidate>
+          <div class="form-group">
+            <label for="og-title">Título</label>
+            <input
+              type="text"
+              id="og-title"
+              name="title"
+              placeholder="Ej. Curso de SEO Técnico con Grupo Aspasia"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="og-description">Descripción</label>
+            <textarea
+              id="og-description"
+              name="description"
+              rows="3"
+              placeholder="Resume en 1-2 frases de qué trata la página o artículo..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="og-url">URL</label>
+            <input
+              type="url"
+              id="og-url"
+              name="url"
+              placeholder="https://grupoaspasia.com/curso-seo"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="og-site-name">Nombre del sitio</label>
+            <input
+              type="text"
+              id="og-site-name"
+              name="siteName"
+              placeholder="Grupo Aspasia"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="og-type">Tipo de contenido</label>
+            <select id="og-type" name="type">
+              <option value="website">Web (website)</option>
+              <option value="article">Artículo (article)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="og-image">Imagen (recomendado 1200 × 630 px)</label>
+            <input
+              type="file"
+              id="og-image"
+              name="image"
+              accept="image/png, image/jpeg, image/webp, image/gif"
+            />
+            <p id="image-error" class="aviso-error hidden" role="alert"></p>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="titulo-preview-imagen">
+        <h2 id="titulo-preview-imagen">Vista previa de la imagen</h2>
+        <div id="preview-imagen-box" class="preview-imagen-box">
+          <img
+            id="preview-imagen"
+            class="hidden"
+            alt="Vista previa de la imagen seleccionada para Open Graph"
+          />
+          <p id="preview-placeholder" class="preview-placeholder">
+            Selecciona una imagen desde tu equipo para verla aquí.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

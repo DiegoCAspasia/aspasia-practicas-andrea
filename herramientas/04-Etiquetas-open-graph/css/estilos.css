@@ -1,0 +1,24 @@
+/* Estilos específicos para el generador Open Graph */
+.preview-imagen-box {
+  margin-top: 0.75rem;
+  min-height: 200px;
+  padding: 1rem;
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio-borde);
+  background-color: var(--color-secundario-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-imagen-box img {
+  max-height: 320px;
+  width: auto;
+  border-radius: var(--radio-borde);
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  color: var(--color-texto-suave);
+  text-align: center;
+}

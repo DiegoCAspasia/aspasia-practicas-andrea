@@ -214,6 +214,17 @@ select:focus {
   font-weight: 600;
 }
 
+.aviso-error {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radio-borde);
+  border: 1px solid var(--color-alerta);
+  background-color: #fef2f2;
+  color: var(--color-alerta);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .hidden {
   display: none;
 }
@@ -223,7 +234,7 @@ select:focus {
    ========================================= */
 
 a {
-  color: #006ae4; /* Azul principal (Color 4) */
+  color: var(--color-primario);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
@@ -236,26 +247,26 @@ a {
 
 /* Estado al pasar el ratón (Hover) */
 a:hover {
-  color: #c63b38; /* Rojo intenso para alto contraste (Color 5) */
-  background-color: #e5f0fc; /* Azul muy claro como sutil resaltado (Color 3) */
+  color: var(--color-alerta);
+  background-color: var(--color-secundario-bg);
 }
 
 /* Estado al hacer clic (Active) */
 a:active {
-  color: #000000; /* Negro puro (Color 2) */
-  background-color: #e9c40c; /* Amarillo brillante (Color 7) */
+  color: var(--color-texto);
+  background-color: var(--color-cta);
 }
 
 /* Estado de enfoque para navegación con teclado (Accesibilidad) */
 a:focus-visible {
-  outline: 2px solid #006ae4; /* Azul principal (Color 4) */
+  outline: 2px solid var(--color-primario);
   outline-offset: 2px;
-  background-color: #e5f0fc; /* Azul muy claro (Color 3) */
+  background-color: var(--color-secundario-bg);
 }
 
 /* Enlaces ya visitados */
 a:visited {
-  color: #1f804d; /* Verde oscuro para diferenciar sin romper la paleta (Color 6) */
+  color: var(--color-exito);
 }
 
 /* Adaptación a móvil */
