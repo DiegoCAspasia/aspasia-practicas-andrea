@@ -33,12 +33,13 @@ function analizarTexto() {
       : texto.split(/[.!?]+/).filter((f) => f.trim().length > 0);
   const numFrases = frases.length;
 
-  // 4. Párrafos: dividir por saltos de línea dobles
+  // 4. Párrafos: dividir por uno o más saltos de línea
   const parrafos =
     texto.trim() === ""
       ? []
-      : texto.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
+      : texto.split(/\r?\n+/).filter((p) => p.trim().length > 0);
   const numParrafos = parrafos.length;
+  // texto.split(/\n+/).filter(p =>p.trim().length > 0)
 
   // 5. Cálculo del tiempo de lectura
   const velocidad = parseInt(selectVelocidad.value, 10);
@@ -47,10 +48,15 @@ function analizarTexto() {
   const minutosTotales = numPalabras / velocidad;
 
   // La parte entera son los minutos
-  const minutos = Math.trunc(minutosTotales);
+  let minutos = Math.trunc(minutosTotales);
 
   // Los decimales sobrantes los pasamos a segundos y redondeamos
-  const segundos = Math.round((minutosTotales - minutos) * 60);
+  let segundos = Math.round((minutosTotales - minutos) * 60);
+
+  if (segundos === 60) {
+    minutos += 1;
+    segundos = 0;
+  }
 
   let tiempoFormateado = `${segundos} s`;
   if (minutos > 0) {
