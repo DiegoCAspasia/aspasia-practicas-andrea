@@ -1,0 +1,179 @@
+/* Estilos específicos para el generador Open Graph */
+.preview-imagen-box {
+  margin-top: 0.75rem;
+  min-height: 200px;
+  padding: 1rem;
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio-borde);
+  background-color: var(--color-secundario-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-imagen-box img {
+  max-height: 320px;
+  width: auto;
+  border-radius: var(--radio-borde);
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+.tarjetas-redes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.tarjeta-social {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1rem;
+  text-align: left;
+}
+
+.red-etiqueta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.tarjeta-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  background-color: rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tarjeta-social .tarjeta-dominio,
+.tarjeta-social .tarjeta-descripcion {
+  font-weight: 400;
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-social .tarjeta-dominio {
+  font-size: 0.78rem;
+  color: var(--color-texto-suave);
+  text-transform: lowercase;
+}
+
+.tarjeta-social .tarjeta-descripcion {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.tarjeta-media-redondeada {
+  border-radius: 0.75rem;
+}
+
+.tarjeta-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarjeta-media-placeholder {
+  font-size: 0.875rem;
+  opacity: 0.65;
+}
+
+.tarjeta-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.tarjeta-cuerpo-linkedin {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 0.65rem;
+}
+
+.tarjeta-dominio {
+  font-size: 0.78rem;
+  text-transform: lowercase;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.tarjeta-titulo {
+  font-size: 1rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.tarjeta-descripcion {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* estilos caracteristicos por red */
+.tarjeta-facebook .red-etiqueta {
+  color: #1877f2;
+}
+
+.tarjeta-x .red-etiqueta {
+  color: #0f1419;
+}
+
+.tarjeta-linkedin .red-etiqueta {
+  color: #0a66c2;
+}
+
+.codigo-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.codigo-salida-box {
+  overflow-x: auto;
+  margin-top: 0.75rem;
+  background-color: var(--color-superficie);
+}
+
+.codigo-salida-box pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.btn-copiar {
+  margin: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* Contadores caracteres */
+.contador-caracteres {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.contador-caracteres.excede-limite {
+  font-weight: 600;
+  opacity: 1;
+  color: var(--color-alerta);
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Generador de etiquetas Open Graph para la correcta previsualización de contenido en redes sociales"
+    />
+    <meta name="author" content="Andrea Catalina Montoya Castaño" />
+    <!-- Enlace para los favicons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../../img/03-favicon-16x16.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../img/03-favicon-32x32.png"
+    />
+    <title>Etiquetas Open Graph</title>
+    <!-- CSS base compartido y CSS específico de la herramienta -->
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="./css/estilos.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Generador de etiquetas Open Graph</h1>
+        <p class="subtitle">
+          Prepara tus etiquetas <code>og:</code> y <code>twitter:</code> y
+          revisa cómo se verá tu enlace antes de publicarlo.
+        </p>
+      </header>
+      <!-- #region Metadatos : Esta sección agrupa los datos necesarios para la creación de las etiquetas OG-->
+      <section aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Configuración de metadatos Open Graph</h2>
+
+        <form id="og-form" novalidate>
+          <div class="form-group">
+            <label for="og-title">Título</label>
+            <input
+              type="text"
+              id="og-title"
+              name="title"
+              aria-describedby="contador-title"
+              placeholder="Ej. Curso de SEO Técnico con Grupo Aspasia"
+            />
+            <small
+              id="contador-title"
+              class="contador-caracteres"
+              aria-live="polite"
+            >
+              0 / 60 caracteres recomendados
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="og-description">Descripción</label>
+            <textarea
+              id="og-description"
+              name="description"
+              rows="3"
+              aria-describedby="contador-description"
+              placeholder="Resume en 1-2 frases de qué trata la página o artículo..."
+            ></textarea>
+            <small
+              id="contador-description"
+              class="contador-caracteres"
+              aria-live="polite"
+            >
+              0 / 160 caracteres recomendados
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="og-url">URL</label>
+            <input
+              type="url"
+              id="og-url"
+              name="url"
+              placeholder="https://grupoaspasia.com/curso-seo"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="og-site-name">Nombre del sitio</label>
+            <input
+              type="text"
+              id="og-site-name"
+              name="siteName"
+              placeholder="Grupo Aspasia"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="og-type">Tipo de contenido</label>
+            <select id="og-type" name="type">
+              <option value="website">Web (website)</option>
+              <option value="article">Artículo (article)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="og-image">Imagen (recomendado 1200 × 630 px)</label>
+            <input
+              type="file"
+              id="og-image"
+              name="image"
+              accept="image/png, image/jpeg, image/webp, image/gif"
+            />
+            <p id="image-error" class="aviso-error hidden" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" id="btn-reset-og" class="btn-secondary">
+              Limpiar formulario
+            </button>
+          </div>
+        </form>
+      </section>
+      <!-- #endregion Metadatos -->
+      <!-- Sección para previsualizar la imagen y mostrar los avisos e información sobre la imagen -->
+      <section aria-labelledby="titulo-preview-imagen">
+        <h2 id="titulo-preview-imagen">Vista previa de la imagen</h2>
+        <div id="preview-imagen-box" class="preview-imagen-box">
+          <img
+            id="preview-imagen"
+            class="hidden"
+            alt="Vista previa de la imagen seleccionada para Open Graph"
+          />
+          <p id="preview-placeholder" class="preview-placeholder">
+            Selecciona una imagen desde tu equipo para verla aquí.
+          </p>
+        </div>
+
+        <p id="image-dimensions" class="hidden"></p>
+        <p id="image-warning" class="hidden" role="status"></p>
+      </section>
+      <!-- #region Tarjetas : Esta sección tiene las 3 previsualizaciones de los datos por cada una de las redes sociales pedidas (Facebook, Linkedin, twitter)-->
+      <section aria-labelledby="titulo-preview-redes">
+        <h2 id="titulo-preview-redes">Vista previa en redes sociales</h2>
+
+        <div class="tarjetas-redes">
+          <!-- Tarjeta 1: Facebook / Open Graph -->
+          <article
+            class="card tarjeta-social tarjeta-facebook"
+            aria-label="Vista previa en Facebook"
+          >
+            <span class="red-etiqueta">Facebook · Open Graph</span>
+            <div class="tarjeta-media">
+              <img class="tarjeta-img hidden" alt="" />
+              <span class="tarjeta-media-placeholder">Sin imagen</span>
+            </div>
+            <div class="tarjeta-cuerpo">
+              <p class="tarjeta-dominio">ejemplo.com</p>
+              <h3 class="tarjeta-titulo">Título de tu página o artículo</h3>
+              <p class="tarjeta-descripcion">
+                Aquí aparecerá la descripción que se mostrará al compartir el
+                enlace.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: X / Twitter -->
+          <article
+            class="card tarjeta-social tarjeta-x"
+            aria-label="Vista previa en X"
+          >
+            <span class="red-etiqueta">X (Twitter)</span>
+            <div class="tarjeta-media tarjeta-media-redondeada">
+              <img class="tarjeta-img hidden" alt="" />
+              <span class="tarjeta-media-placeholder">Sin imagen</span>
+            </div>
+            <div class="tarjeta-cuerpo">
+              <h3 class="tarjeta-titulo">Título de tu página o artículo</h3>
+              <p class="tarjeta-descripcion">
+                Aquí aparecerá la descripción que se mostrará al compartir el
+                enlace.
+              </p>
+              <p class="tarjeta-dominio">ejemplo.com</p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: LinkedIn -->
+          <article
+            class="card tarjeta-social tarjeta-linkedin"
+            aria-label="Vista previa en LinkedIn"
+          >
+            <span class="red-etiqueta">LinkedIn</span>
+            <div class="tarjeta-media">
+              <img class="tarjeta-img hidden" alt="" />
+              <span class="tarjeta-media-placeholder">Sin imagen</span>
+            </div>
+            <div class="tarjeta-cuerpo tarjeta-cuerpo-linkedin">
+              <h3 class="tarjeta-titulo">Título de tu página o artículo</h3>
+              <p class="tarjeta-dominio">ejemplo.com</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- #endregion Tarjetas -->
+      <!-- Sección de etiquetas meta generadas -->
+      <section aria-labelledby="titulo-codigo-meta">
+        <div class="codigo-cabecera">
+          <h2 id="titulo-codigo-meta">Etiquetas HTML generadas</h2>
+          <button
+            type="button"
+            id="btn-copiar-meta"
+            class="btn-primary btn-copiar"
+          >
+            Copiar etiquetas
+          </button>
+        </div>
+
+        <div class="card codigo-salida-box">
+          <pre><code id="codigo-meta"></code></pre>
+        </div>
+        <p id="estado-copia" class="hidden aviso-exito" role="status"></p>
+      </section>
+    </main>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>

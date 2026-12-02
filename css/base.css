@@ -115,6 +115,12 @@ h1 {
   margin-bottom: 1.25rem;
 }
 
+.form-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
 label {
   display: block;
   font-weight: 600;
@@ -158,6 +164,12 @@ select:focus {
   background-color: var(--color-primario-hover);
 }
 
+.btn-primary:focus-visible,
+.btn-cta:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
 /* Botón de llamada a la acción secundario/destacado */
 .btn-cta {
   background-color: var(--color-cta);
@@ -173,6 +185,33 @@ select:focus {
 
 .btn-cta:hover {
   background-color: var(--color-cta-hover);
+}
+
+/* Botón secundario / restablecer */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-texto-suave);
+  border: 1px solid var(--color-borde);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secundario-bg);
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
 }
 
 /* Tarjetas de resultados */
@@ -214,6 +253,17 @@ select:focus {
   font-weight: 600;
 }
 
+.aviso-error {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radio-borde);
+  border: 1px solid var(--color-alerta);
+  background-color: #fef2f2;
+  color: var(--color-alerta);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .hidden {
   display: none;
 }
@@ -223,7 +273,7 @@ select:focus {
    ========================================= */
 
 a {
-  color: #006ae4; /* Azul principal (Color 4) */
+  color: var(--color-primario);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
@@ -236,26 +286,26 @@ a {
 
 /* Estado al pasar el ratón (Hover) */
 a:hover {
-  color: #c63b38; /* Rojo intenso para alto contraste (Color 5) */
-  background-color: #e5f0fc; /* Azul muy claro como sutil resaltado (Color 3) */
+  color: var(--color-alerta);
+  background-color: var(--color-secundario-bg);
 }
 
 /* Estado al hacer clic (Active) */
 a:active {
-  color: #000000; /* Negro puro (Color 2) */
-  background-color: #e9c40c; /* Amarillo brillante (Color 7) */
+  color: var(--color-texto);
+  background-color: var(--color-cta);
 }
 
 /* Estado de enfoque para navegación con teclado (Accesibilidad) */
 a:focus-visible {
-  outline: 2px solid #006ae4; /* Azul principal (Color 4) */
+  outline: 2px solid var(--color-primario);
   outline-offset: 2px;
-  background-color: #e5f0fc; /* Azul muy claro (Color 3) */
+  background-color: var(--color-secundario-bg);
 }
 
 /* Enlaces ya visitados */
 a:visited {
-  color: #1f804d; /* Verde oscuro para diferenciar sin romper la paleta (Color 6) */
+  color: var(--color-exito);
 }
 
 /* Adaptación a móvil */

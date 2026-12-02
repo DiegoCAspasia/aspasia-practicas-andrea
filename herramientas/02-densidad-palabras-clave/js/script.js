@@ -47,6 +47,18 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 /**
+ * Escapa caracteres especiales HTML para evitar inyección al insertar texto en el DOM.
+ */
+function escaparHTML(texto = "") {
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
  * Analiza las palabras clave introducidas por el usuario usando bucles simples
  */
 function analizarKeywordsUsuario(
@@ -129,7 +141,7 @@ function analizarKeywordsUsuario(
 
     html += `
       <tr>
-        <td><strong>${kw}</strong></td>
+        <td><strong>${escaparHTML(kw)}</strong></td>
         <td>${apariciones}</td>
         <td>${densidad.toFixed(2)}%</td>
         <td>${estadoHTML}</td>
@@ -141,18 +153,104 @@ function analizarKeywordsUsuario(
   contenedorResultados.innerHTML = html;
 }
 
-/** 
- * Listado de Stopwords en español. 
+/**
+ * Listado de Stopwords en español.
  */
- const STOPWORDS = new Set([
-  'de', 'la', 'que', 'el', 'en', 'y', 'los', 'del', 'para' , 'se', 'las', 'por', 'un', 'con', 
-  'no', 'una', 'su', 'al', 'lo', 'como', 'mas', 'pero', 'sus', 'le', 'ya', 'o', 'a' , 'este', 'sí', 
-  'porque', 'esta', 'entre', 'cuando', 'muy', 'sin', 'sobre', 'tambien', 'me', 'hasta', 'hay', 
-  'donde', 'quien', 'desde', 'todo', 'nos', 'durante', 'todos', 'uno', 'les', 'ni', 'contra', 
-  'otros', 'fase', 'ese', 'eso', 'ante', 'ellos', 'e', 'esto', 'mi', 'antes', 'algunos', 'qué', 
-  'unos', 'yo', 'otro', 'otras', 'otra', 'el', 'tanto', 'esa', 'estos', 'mucho', 'quienes', 
-  'nada', 'muchos', 'cual', 'sea', 'poco', 'ella', 'estar', 'haber', 'estas', 'estan', 'estado', 
-  'he', 'habia', 'fueron', 'ser', 'son' , 'luego' , 'siempre' , 'nunca' , 'ahora'
+const STOPWORDS = new Set([
+  "de",
+  "la",
+  "que",
+  "el",
+  "en",
+  "y",
+  "los",
+  "del",
+  "para",
+  "se",
+  "las",
+  "por",
+  "un",
+  "con",
+  "no",
+  "una",
+  "su",
+  "al",
+  "lo",
+  "como",
+  "mas",
+  "pero",
+  "sus",
+  "le",
+  "ya",
+  "o",
+  "a",
+  "este",
+  "sí",
+  "porque",
+  "esta",
+  "entre",
+  "cuando",
+  "muy",
+  "sin",
+  "sobre",
+  "tambien",
+  "me",
+  "hasta",
+  "hay",
+  "donde",
+  "quien",
+  "desde",
+  "todo",
+  "nos",
+  "durante",
+  "todos",
+  "uno",
+  "les",
+  "ni",
+  "contra",
+  "otros",
+  "fase",
+  "ese",
+  "eso",
+  "ante",
+  "ellos",
+  "e",
+  "esto",
+  "mi",
+  "antes",
+  "algunos",
+  "qué",
+  "unos",
+  "yo",
+  "otro",
+  "otras",
+  "otra",
+  "el",
+  "tanto",
+  "esa",
+  "estos",
+  "mucho",
+  "quienes",
+  "nada",
+  "muchos",
+  "cual",
+  "sea",
+  "poco",
+  "ella",
+  "estar",
+  "haber",
+  "estas",
+  "estan",
+  "estado",
+  "he",
+  "habia",
+  "fueron",
+  "ser",
+  "son",
+  "luego",
+  "siempre",
+  "nunca",
+  "ahora",
 ]);
 
 /**
@@ -177,7 +275,7 @@ function generarRankingUnificado(palabras, totalPalabras) {
     listaPalabras.push({
       texto: palabra,
       frecuencia: frecuenciasPalabras[palabra],
-      densidad: (frecuenciasPalabras[palabra] / totalPalabras) * 100
+      densidad: (frecuenciasPalabras[palabra] / totalPalabras) * 100,
     });
   }
 
@@ -191,14 +289,18 @@ function generarRankingUnificado(palabras, totalPalabras) {
     top20Palabras.push(listaPalabras[i]);
   }
 
-
   // --- 2. OBTENER LAS 10 COMBINACIONES (Bigramas y Trigramas) MÁS REPETIDAS ---
   const frecuenciasCombos = {};
   for (let i = 0; i < palabras.length - 1; i++) {
     const p1 = palabras[i];
     const p2 = palabras[i + 1];
 
-    if (p1.length > 2 && p2.length > 2 && !STOPWORDS.has(p1) && !STOPWORDS.has(p2)) {
+    if (
+      p1.length > 2 &&
+      p2.length > 2 &&
+      !STOPWORDS.has(p1) &&
+      !STOPWORDS.has(p2)
+    ) {
       const combo2 = p1 + " " + p2;
       if (frecuenciasCombos[combo2]) {
         frecuenciasCombos[combo2]++;
@@ -209,7 +311,12 @@ function generarRankingUnificado(palabras, totalPalabras) {
 
     if (i < palabras.length - 2) {
       const p3 = palabras[i + 2];
-      if (p1.length > 2 && p3.length > 2 && !STOPWORDS.has(p1) && !STOPWORDS.has(p3)) {
+      if (
+        p1.length > 2 &&
+        p3.length > 2 &&
+        !STOPWORDS.has(p1) &&
+        !STOPWORDS.has(p3)
+      ) {
         const combo3 = p1 + " " + p2 + " " + p3;
         if (frecuenciasCombos[combo3]) {
           frecuenciasCombos[combo3]++;
@@ -225,7 +332,7 @@ function generarRankingUnificado(palabras, totalPalabras) {
     listaCombos.push({
       texto: combo,
       frecuencia: frecuenciasCombos[combo],
-      densidad: (frecuenciasCombos[combo] / totalPalabras) * 100
+      densidad: (frecuenciasCombos[combo] / totalPalabras) * 100,
     });
   }
 
@@ -239,10 +346,9 @@ function generarRankingUnificado(palabras, totalPalabras) {
     top10Combos.push(listaCombos[i]);
   }
 
-
   // --- 3. FUSIONAR AMBOS GRUPOS EN UN ÚNICO ARRAY DE 30 ELEMENTOS ---
   const rankingUnificado30 = [];
-  
+
   for (let i = 0; i < top20Palabras.length; i++) {
     rankingUnificado30.push(top20Palabras[i]);
   }
@@ -274,7 +380,7 @@ function pintarTablaUnificadaYConfigurarOrden(selectorTabla, arrayDatos30) {
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${item.texto}</td>
+        <td>${escaparHTML(item.texto)}</td>
         <td>${item.frecuencia}</td>
         <td>${densidadStr}%</td>
       `;
