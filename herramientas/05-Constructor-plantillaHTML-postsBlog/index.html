@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Constructor de plantillas HTML estructuradas para posts del blog con índice automático y validación de encabezados."
+    />
+    <meta name="author" content="Andrea Catalina Montoya Castaño" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../../img/03-favicon-16x16.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../img/03-favicon-32x32.png"
+    />
+    <title>Constructor de plantillas HTML para posts</title>
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="./css/estilos.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Constructor de plantillas HTML para posts</h1>
+        <p class="subtitle">
+          Monta artículos por bloques con estructura jerárquica, índice
+          automático y código HTML listo para pegar en el CMS.
+        </p>
+      </header>
+
+      <!-- Zona de construcción: botones de bloques, opciones y editor dinámico -->
+      <section aria-labelledby="titulo-constructor">
+        <div class="constructor-cabecera">
+          <h2 id="titulo-constructor">Construcción del artículo</h2>
+          <div class="acciones-globales">
+            <label class="checkbox-indice" for="toggle-indice">
+              <input type="checkbox" id="toggle-indice" checked />
+              <span>Incluir índice automático (H2)</span>
+            </label>
+            <button
+              type="button"
+              id="btn-limpiar-borrador"
+              class="btn-secondary"
+            >
+              Limpiar borrador
+            </button>
+          </div>
+          <!-- end div class acciones-globales-->
+        </div>
+
+        <div
+          class="barra-bloques"
+          role="group"
+          aria-label="Añadir bloques al post"
+        >
+          <button type="button" data-tipo-bloque="h2" class="btn-bloque">
+            Añadir H2
+          </button>
+          <button type="button" data-tipo-bloque="h3" class="btn-bloque">
+            Añadir H3
+          </button>
+          <button type="button" data-tipo-bloque="parrafo" class="btn-bloque">
+            Añadir párrafo
+          </button>
+          <button type="button" data-tipo-bloque="lista" class="btn-bloque">
+            Añadir lista
+          </button>
+          <button type="button" data-tipo-bloque="imagen" class="btn-bloque">
+            Añadir imagen
+          </button>
+          <button type="button" data-tipo-bloque="cta" class="btn-bloque">
+            Añadir CTA
+          </button>
+        </div>
+
+        <!-- Contenedor donde JS renderiza los bloques desde el array de estado -->
+        <div id="lista-bloques" class="lista-bloques"></div>
+      </section>
+
+      <!-- Zona de validación antes de copiar al portapapeles -->
+      <section aria-labelledby="titulo-validacion">
+        <h2 id="titulo-validacion">Estado de validación estructural</h2>
+        <div
+          id="panel-validacion"
+          class="panel-validacion"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <!-- Vista previa renderizada del artículo -->
+      <section aria-labelledby="titulo-vista-previa">
+        <h2 id="titulo-vista-previa">Vista previa del post</h2>
+        <div id="vista-previa-post" class="card vista-previa-box"></div>
+      </section>
+
+      <!-- Código HTML generado y botón de copiar -->
+      <section aria-labelledby="titulo-codigo-html">
+        <div class="codigo-cabecera">
+          <h2 id="titulo-codigo-html">Código HTML generado</h2>
+          <button type="button" id="btn-copiar-html" class="btn-primary">
+            Copiar HTML
+          </button>
+        </div>
+
+        <div class="card codigo-salida-box">
+          <pre><code id="codigo-html-generado" class="language-html"></code></pre>
+        </div>
+
+        <p
+          id="estado-copia"
+          class="hidden aviso-estado"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+    </main>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
